@@ -1012,8 +1012,9 @@
    "serial": "C-XUK485",
    "billing_rx": 1,
    "start_m3": 18170,
-   "end_m3": 18317,
-   "usage_m3": 147
+   "end_m3": 18217,
+   "usage_m3": 47,
+   "notes": "Client correction 2026-12-03: end reading 18,217 (47 kL)."
   },
   {
    "location": "At the back of the wearehous at block H",
@@ -2306,19 +2307,19 @@
      "row": 47,
      "serial": "C-XUK485",
      "start": 18170,
-     "end": 18317,
-     "consumption": 147,
+     "end": 18217,
+     "consumption": 47,
      "tenant_label": " Safe Quip/342/Gatt",
-     "water_charge": 8012.969999999999,
-     "sanitation_charge": 3244.29,
-     "row_total": 11257.259999999998
+     "water_charge": 2561.97,
+     "sanitation_charge": 1037.29,
+     "row_total": 3599.26
     }
    ],
    "totals": {
     "row": 48,
-    "water_charge": 9048.66,
-    "sanitation_charge": 3663.62,
-    "row_total": 12712.279999999999
+    "water_charge": 3597.66,
+    "sanitation_charge": 1456.62,
+    "row_total": 5054.28
    }
   },
   {
@@ -2507,6 +2508,7 @@
  "corrections": [
   "Active Tariff (Tariff!B9) is back on the low-season rate R3.35/kWh (the November workbook had it on high-season R4.23 in error), so the workbook's energy charges now agree with the app's.",
   "Tariff sheet keys normalised to the same B3/B3_three_phase/B4/B5/B6/B8/B12/B13 shape as the earlier months (the Dec workbook has extra 'Electrical'/'Water' header rows that shift every row), including the Sewage row R22.07/kl.",
-  "Sange SA: billed on meter 858834 (single-phase, 100A: R36.95 + R27.97 x 100A = R2,797.00) as in 2026-08 to 2026-10. The workbook had switched Sange to meter ELON071992 (three-phase, 120A, 1,149 kWh); per the client (2026-12-03) the correct consumption is 46.3 kWh, so 858834 runs 246,332 -> 246,378.3. ELON071992's own 1,149 kWh credit to Safe Quip is left as the workbook shows it."
+  "Sange SA: billed on meter 858834 (single-phase, 100A: R36.95 + R27.97 x 100A = R2,797.00) as in 2026-08 to 2026-10. The workbook had switched Sange to meter ELON071992 (three-phase, 120A, 1,149 kWh); per the client (2026-12-03) the correct consumption is 46.3 kWh, so 858834 runs 246,332 -> 246,378.3. ELON071992's own 1,149 kWh credit to Safe Quip is left as the workbook shows it.",
+  "Safe Quip water meter C-XUK485: end reading corrected by the client (2026-12-03) to 18,217 (workbook had 18,317), i.e. 47 kL not 147 kL."
  ]
 }
