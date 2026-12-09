@@ -62,6 +62,20 @@ const MONTHS = [
     readings: { energy_charge: 1841.400,
       water: { reading: 12, comment: '23 kL billed less 11 kL interim reversal (net)' },
       sewer: { reading: 12, comment: '23 kL billed less interim reversal (net 12 kL)' } } },
+  // October 2026 consumption - statement dated 2026-11-26 (electricity reading dates 2026-10-01 to 2026-11-01, water 2026-10-02 to 2026-11-05).
+  // INTEREST ON ARREARS R229.01 left out. Current charges excl VAT R42,147.60 reconcile to the cent against TOTAL CURRENT LEVY R45,405.59 incl VAT less that interest.
+  { label: '2026-10', startDate: '2026-10-01', endDate: '2026-11-01', waterStartDate: '2026-10-02', waterEndDate: '2026-11-05',
+    rates: {
+      property_rates: 21954.37,
+      capacity_charge: 8391.00,
+      fixed_charge: 36.95,
+      energy_charge: 9508.81 / 2247.945,
+      refuse_business: 604.33,
+      refuse_litter: 426.86,
+      water: 872.16 / 16,
+      sewer: 353.12 / 16,
+    },
+    readings: { energy_charge: 2247.945, water: 16, sewer: 16 } },
 ];
 
 function main(dbFile = 'interoll.db') {

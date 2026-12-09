@@ -1013,5 +1013,68 @@
    "incl_vat": 0.0
   },
   "grand_total_incl_vat": 2118576.0
+ },
+ {
+  "file": "WINGFIELD EKRULENI.pdf",
+  "account": "2210755502",
+  "address": "0 Jones St, Witkoppie 64-IR",
+  "market_value": 192150000.0,
+  "statement_date": "2026-11-28",
+  "statement_for": "2026-10",
+  "due_date": "2026-12-25",
+  "invoice_number": "2210755502-2026-11-28",
+  "property_rates": {
+   "excl_vat": 374692.5,
+   "vat": 0.0,
+   "incl_vat": 374692.5
+  },
+  "electricity": {
+   "reading_period": [
+    "2026-10-01",
+    "2026-11-01"
+   ],
+   "consumption_kwh": 110384.0,
+   "consumption_kvarh": 0,
+   "tariff_type": "TOU",
+   "lines": {
+    "off_peak_qty": 37834.0,
+    "off_peak": 70064.78,
+    "standard_qty": 54072.0,
+    "standard": 133438.88,
+    "peak_qty": 18478.0,
+    "peak": 69460.65,
+    "demand_qty": 328.39,
+    "demand": 52785.41,
+    "service": 6195.35,
+    "network_surcharge": 39631.64
+   },
+   "excl_vat": 371576.71,
+   "vat": 55736.51,
+   "incl_vat": 427313.22,
+   "note": "Scanned statement (pages 1-4 of 5 supplied). Meters classified by implied rate (R1.852 off-peak 37,834 kWh / R3.759 peak 18,478 kWh / R2.468 standard 54,072 kWh). The 'R' register printed 0.000 kWh so there is no R-meter notional sundry line this cycle."
+  },
+  "water": {
+   "reading_period": [
+    "2026-10-13",
+    "2026-11-09"
+   ],
+   "consumption_kl": 772.0,
+   "water_excl_vat": 42081.72,
+   "sanitation_excl_vat": 17038.04,
+   "vat": 8867.96,
+   "note": "Meters 100087357 (705 kL, 187,325 -> 188,030) + 60351776 (67 kL, 37,626 -> 37,693), actual reads 26/10/13 - 26/11/09."
+  },
+  "refuse": {
+   "excl_vat": 8356.57,
+   "vat": 1253.49,
+   "incl_vat": 9610.06
+  },
+  "sundry": {
+   "excl_vat": 230.38,
+   "vat": 34.56,
+   "incl_vat": 264.94,
+   "note": "FINAL NOTICE fee dated 10/29 (R230.38 excl VAT)."
+  },
+  "grand_total_incl_vat": 879869.0
  }
 ]

@@ -190,6 +190,18 @@ const MONTHS = [
     readings: { network_demand: { reading: 459.840, comment: 'Demand=459.840 (printed NETWORK ACCESS CHARGE line, 73,062.04)' }, network_access: { reading: 459.840, comment: 'Demand=459.840 (53,065.54 line)' },
       standard_low: 50332.56, offpeak_low: 33192.96, peak_low: 21126.24,
       water: 116, sewer: 116 } },
+  // October 2026 consumption - statement dated 2026-11-26 (electricity reading dates 2026-10-01 to 2026-11-01, water 2026-10-05 to 2026-11-06).
+  // Meter lines classified by implied rate (3.88 peak / 1.95 off-peak / 2.55 standard) in line with the P/S/O meter numbers; network lines follow the Sep 2026 convention
+  // (R73,062.04 line -> network_demand, 467.520 kVA R53,951.81 line -> network_access). Water two meters: 38 kl (R2,071.38) + 80 kl (R4,360.80) = 118 kl.
+  // Reconciles to the cent: R471,623.46 excl VAT / R539,245.98 incl VAT.
+  { label: '2026-10', startDate: '2026-10-01', endDate: '2026-11-01', waterStartDate: '2026-10-05', waterEndDate: '2026-11-06',
+    rates: { property_rates: 20806.70, fixed_charge: 3345.78,
+      standard_low: 141171.09 / 55281, offpeak_low: 76890.39 / 39451.2, peak_low: 91555.67 / 23585.88,
+      network_demand: 73062.04 / 467.520, network_access: 53951.81 / 467.520,
+      refuse_business: 604.33, refuse_litter: 1199.21, water: 6432.18 / 118, sewer: 2604.26 / 118 },
+    readings: { network_demand: { reading: 467.520, comment: 'Demand=467.520 (printed NETWORK ACCESS CHARGE line, 73,062.04)' }, network_access: { reading: 467.520, comment: 'Demand=467.520 (53,951.81 line)' },
+      standard_low: 55281, offpeak_low: 39451.2, peak_low: 23585.88,
+      water: 118, sewer: 118 } },
 ];
 
 function main(dbFile = 'bob-martin.db') {

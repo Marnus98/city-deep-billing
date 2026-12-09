@@ -188,6 +188,18 @@ const MONTHS = [
     readings: { network_demand: { reading: 624.614, comment: 'Demand=624.614' }, network_access: { reading: 624.614, comment: 'Demand=624.614' },
       offpeak_low: 153335.184, standard_low: 112285.776, peak_low: 47558.64,
       water: 283, sewer: 283 } },
+  // October 2026 consumption - statement dated 2026-11-26 (electricity reading dates 2026-10-01 to 2026-11-01). Meter lines classified by implied rate
+  // (standard 2.4678 / peak 3.7591 / off-peak 1.8519). The R meter read 0.000 kWh so no sundry line. WATER/SEWER ARE INTERIM (estimated) this cycle, 212 kl,
+  // no reading dates printed. Reconciles to the cent against TOTAL CURRENT LEVY R1,037,301.16 incl VAT (R904,829.66 excl; the statement footer's R904,829.06 /
+  // R1,037,300.56 is a R0.60 rounding variance on its own interim lines).
+  { label: '2026-10', startDate: '2026-10-01', endDate: '2026-11-01',
+    rates: { property_rates: 21686.33, fixed_charge: 6195.35,
+      offpeak_low: 261662.36 / 141294, standard_low: 256767.68 / 104047.2, peak_low: 177459.59 / 47208,
+      network_demand: 101752.76 / 633.027, network_access: 62466.30 / 633.027,
+      refuse: 604.33, water: 11556.12 / 212, sewer: 4678.84 / 212 },
+    readings: { network_demand: { reading: 633.027, comment: 'Demand=633.027' }, network_access: { reading: 633.027, comment: 'Demand=633.027' },
+      offpeak_low: 141294, standard_low: 104047.2, peak_low: 47208,
+      water: 212, sewer: 212 } },
 ];
 
 function main(dbFile = 'field-street.db') {

@@ -66,6 +66,20 @@ const MONTHS = [
       sewer: 463.47 / 21,
     },
     readings: { energy_charge: 2180.400, water: 21, sewer: 21 } },
+  // October 2026 consumption - statement dated 2026-11-26 (electricity reading dates 2026-10-01 to 2026-11-01, water 2026-10-05 to 2026-11-05).
+  // INTEREST ON ARREARS R42.88 left out. Current charges excl VAT R40,663.25 reconcile to the cent against TOTAL CURRENT LEVY R44,195.96 incl VAT less that interest.
+  { label: '2026-10', startDate: '2026-10-01', endDate: '2026-11-01', waterStartDate: '2026-10-05', waterEndDate: '2026-11-05',
+    rates: {
+      property_rates: 17397.80,
+      capacity_charge: 12586.50,
+      fixed_charge: 36.95,
+      energy_charge: 8226.86 / 1944.885,
+      refuse_business: 604.33,
+      refuse_litter: 432.37,
+      water: 981.18 / 18,
+      sewer: 397.26 / 18,
+    },
+    readings: { energy_charge: 1944.885, water: 18, sewer: 18 } },
 ];
 
 function main(dbFile = 'colorobbia.db') {

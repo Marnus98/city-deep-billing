@@ -113,6 +113,35 @@ const MONTHS = [
       sewer: { reading: 18, comment: '12 kL + 6 kL, blended' },
       sewer_interim: 0,
     } },
+  // October 2026 consumption - statement dated 2026-11-26 (electricity reading dates 2026-10-01 to 2026-11-01, water 2026-10-02 to 2026-11-05). NEW account number 1712639793
+  // (Refinery Property Inv Three) for the same 55 Loper Street stand (ERF portion 244, 2,941 m2) that was previously billed under account 1702343124. 50/50 split, full readings kept.
+  // Water: meter 66659830 11 kl (R599.61 / sewer R242.77) + meter 990229906 17 kl (R926.67 / sewer R375.19) = 28 kl. INTEREST ON ARREARS R509.93 left out (not a utility charge).
+  // Full-building current charges excl VAT R40,331.81 reconcile to the cent: TOTAL CURRENT LEVY R42,980.67 incl VAT less the R509.93 interest.
+  { label: '2026-10', startDate: '2026-10-01', endDate: '2026-11-01', waterStartDate: '2026-10-02', waterEndDate: '2026-11-05',
+    rates: {
+      property_rates: 26072.33 / 2,
+      fixed_charge: 3345.78 / 2,
+      peak: (1163.70 / 2) / 299.784,
+      standard: (1735.93 / 2) / 679.772,
+      offpeak: (672.86 / 2) / 345.236,
+      reactive: 0,
+      demand: (1200.62 / 2) / 10.404,
+      network_access: 2885.00 / 2,
+      refuse_business: 604.33 / 2,
+      refuse_litter: 507.02 / 2,
+      water: (1526.28 / 2) / 28,
+      water_interim: 0,
+      sewer: (617.96 / 2) / 28,
+      sewer_interim: 0,
+    },
+    readings: {
+      peak: 299.784, standard: 679.772, offpeak: 345.236, reactive: 0,
+      demand: { reading: 10.404, comment: 'Demand=10.404 (full building reading - see file header note on the 50/50 split)' },
+      water: { reading: 28, comment: '11 kL + 17 kL (two meters), blended' },
+      water_interim: 0,
+      sewer: { reading: 28, comment: '11 kL + 17 kL, blended' },
+      sewer_interim: 0,
+    } },
 ];
 
 function main(dbFile = 'adh-machine-tool.db') {

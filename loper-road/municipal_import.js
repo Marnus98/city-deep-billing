@@ -157,6 +157,16 @@ const MONTHS = [
       demand_charge: { reading: 24.488, comment: 'Demand=24.488' }, network_access: { reading: 24.488, comment: 'Demand=24.488' },
       water: { reading: 4, comment: 'NET of a true 152 kl read (2026-05-04 to 2026-10-02) less a 148 kl INTERIM REVERSAL of earlier estimates (4 x 37 kl) - see entry note' },
       sewer: { reading: 4, comment: 'NET of a true 152 kl read less a 148 kl INTERIM REVERSAL - see entry note' } } },
+  // October 2026 consumption - statement dated 2026-11-26 (electricity reading dates 2026-10-01 to 2026-11-01, water 2026-10-02 to 2026-11-05).
+  // Property rates R30,458.33 left out as always; the R445,500.00 brought-forward balance is a supplementary property rates journal, not a utility charge.
+  // Water: meter 10351198 36 kl (16,748 -> 16,784), meter 100064836 0 kl. Current charges excl VAT R62,399.07 reconcile to the cent once property rates are added back.
+  { label: '2026-10', startDate: '2026-10-01', endDate: '2026-11-01', waterStartDate: '2026-10-02', waterEndDate: '2026-11-05',
+    rates: { fixed_charge: 4338.39, energy_charge: 12339.53 / 4995.76, demand_charge: 8889.65 / 27.654,
+      network_access: 2999.28 / 27.654, refuse_litter: 617.01, refuse_levy: 0, water: 1962.36 / 36, sewer: 794.52 / 36 },
+    readings: { energy_charge: 4995.76,
+      demand_charge: { reading: 27.654, comment: 'Demand=27.654' }, network_access: { reading: 27.654, comment: 'Demand=27.654' },
+      water: { reading: 36, comment: 'Meter 10351198 36 kl (16,748 to 16,784); meter 100064836 0 kl' },
+      sewer: { reading: 36, comment: 'Meter 10351198 36 kl; meter 100064836 0 kl' } } },
 ];
 
 function main(dbFile = 'loper-road.db') {

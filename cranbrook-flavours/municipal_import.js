@@ -198,6 +198,22 @@ const MONTHS = [
     readings: { network_demand: { reading: 72.130, comment: 'Demand=72.130' }, network_access: { reading: 72.130, comment: 'Demand=72.130' },
       peak_low: 883.800, standard_low: 3498.600, offpeak_low: 2103.000,
       water: 286, sewer: 286 } },
+  // October 2026 consumption - statement dated 2026-11-26 (electricity reading dates 2026-10-01 to 2026-11-01).
+  // Meter lines classified by implied rate (peak 3.7591 / standard 2.4678 / offpeak 1.8519, low season). The "R" register printed 0.000 kWh again so no R-meter sundry.
+  // WATER/SEWER ARE INTERIM (estimated) this cycle, no reading dates printed: 3 kl (R163.53) + 258 kl (R14,063.58) = 261 kl water, sewer R66.21 + R5,694.06.
+  // SUNDRY = six "TRANS DEBITS AS AT DOR 22/12/2025" electricity adjustment lines net +R68,210.23 excl VAT
+  // (+12,238.68 +14,446.34 +25,835.59 +35,515.06 +20,828.36 -40,653.80), all VAT-taxable - a back-billing/correction journal, not October consumption.
+  // Reconciles to the cent against TOTAL CURRENT LEVY R205,284.29 incl VAT (R186,050.42 excl; the statement footer's R205,283.90 is a R0.39 rounding variance on its own interim lines).
+  { label: '2026-10', startDate: '2026-10-01', endDate: '2026-11-01',
+    rates: { property_rates: 57824.54, fixed_charge: 6195.35,
+      peak_low: 2988.48 / 795.000, standard_low: 7906.83 / 3204.000, offpeak_low: 3860.10 / 2084.400,
+      network_demand: 10230.30 / 63.645, network_access: 8242.88 / 63.645,
+      refuse: 604.33, water: (163.53 + 14063.58) / 261, sewer: (66.21 + 5694.06) / 261,
+      sundry: 12238.68 + 14446.34 + 25835.59 + 35515.06 + 20828.36 - 40653.80 },
+    readings: { network_demand: { reading: 63.645, comment: 'Demand=63.645' }, network_access: { reading: 63.645, comment: 'Demand=63.645' },
+      peak_low: 795.000, standard_low: 3204.000, offpeak_low: 2084.400,
+      water: 261, sewer: 261,
+      sundry: { reading: 1, comment: 'Six TRANS DEBITS AS AT DOR 22/12/2025 electricity adjustment lines, net +68,210.23 excl VAT' } } },
 ];
 
 function main(dbFile = 'cranbrook-flavours.db') {

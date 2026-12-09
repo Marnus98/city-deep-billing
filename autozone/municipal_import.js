@@ -253,6 +253,21 @@ const MONTHS = [
     readings: { peak_low: 12073, standard_low: 30140, offpeak_low: 13663, reactive_energy: 14150.945,
       network_surcharge: { reading: 55876, comment: 'Total metered kWh' },
       demand_charge: { reading: 164.320, comment: 'Demand=164.320' }, water: 2082, sewer: 2082 } },
+  // November 2026 consumption - COJ statement dated 2026/12/02. NET FIGURES: the electricity reading period is a stretched 61 days
+  // (2026/10/02 to 2026/12/01) - the statement reverses the Oct interim bill (peak 12,073 / standard 30,140 / off-peak 13,663 kWh and the
+  // R3,352.56 network surcharge) and re-bills the full 61 days (25,229 / 64,217 / 30,163 kWh, R7,176.54 network). Imported as the net
+  // November movement: peak 13,156 / standard 34,077 / off-peak 16,500 kWh (63,733 kWh), network R3,823.98, reactive net 18,600.055 kVArh (R0 rate).
+  // Water reading 2026/10/23 to 2026/11/25 (34 days, 2,868 kL). Sundry = four surcharge lines net (7,809.43 - 2,748.03 + 5,862.42 + 1,946.94).
+  // Reconciles to the cent: Current Charges excl VAT R779,492.03 / incl VAT R878,755.76.
+  { label: '2026-11', startDate: '2026-11-01', endDate: '2026-12-01', waterStartDate: '2026-10-23', waterEndDate: '2026-11-25',
+    rates: { property_rates: 117733.76, peak_high: 0, peak_low: (81237.38 - 38875.06) / 13156, standard_high: 0,
+      standard_low: (155674.85 - 73065.39) / 34077, offpeak_high: 0, offpeak_low: (56208.75 - 25461.00) / 16500,
+      surcharge_tou: 0, reactive_energy: 0, network_surcharge: (7176.54 - 3352.56) / 63733,
+      demand_charge: 92717.28 / 201.000, service_charge: 4629.64, water: 222234.36 / 2868, demand_management_levy: 413.84,
+      sewer: 168236.88 / 2868, refuse: 1112.00, sundry_surcharge: 7809.43 - 2748.03 + 5862.42 + 1946.94 },
+    readings: { peak_low: 13156, standard_low: 34077, offpeak_low: 16500, reactive_energy: 18600.055,
+      network_surcharge: { reading: 63733, comment: 'Net total metered kWh (61-day re-bill less Oct interim reversal)' },
+      demand_charge: { reading: 201.000, comment: 'Demand=201.000' }, water: 2868, sewer: 2868 } },
 ];
 
 function main(dbFile = 'autozone.db') {

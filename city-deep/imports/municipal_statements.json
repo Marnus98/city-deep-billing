@@ -3512,5 +3512,191 @@
    "vat": 259.39,
    "incl_vat": 1988.63
   }
+ },
+ {
+  "file": "COJ RITTLE.pdf",
+  "account": "559304085",
+  "statement_date": "2026/12/03",
+  "statement_for": "November 2026",
+  "invoice_number": "600002830843",
+  "due_date": "2026/12/18",
+  "address": "34A FORTUNE STREET",
+  "market_value": 13970000.0,
+  "grand_total_incl_vat": 131428.48,
+  "property_rates": {
+   "excl_vat": 28779.36,
+   "vat": 0.0,
+   "incl_vat": 28779.36
+  },
+  "electricity": {
+   "consumption_kwh": 16184.698,
+   "consumption_kvarh": 6693.641,
+   "tariff_type": "flat",
+   "lines": {
+    "energy": 46119.92,
+    "energy_qty": 16184.698,
+    "reactive": 850.18,
+    "reactive_qty": 1838.231,
+    "demand": 32285.4,
+    "demand_qty": 70.0,
+    "service": 3860.67,
+    "network_surcharge": 971.08
+   },
+   "excl_vat": 84087.25,
+   "vat": 12613.09,
+   "incl_vat": 96700.34,
+   "reading_period": [
+    "2026/10/28",
+    "2026/11/26"
+   ],
+   "note": "Electricity reads ESTIMATED (kWh and kVArh)."
+  },
+  "water": {
+   "water_excl_vat": 1445.92,
+   "sanitation_excl_vat": 821.24,
+   "vat": 340.08,
+   "reading_period": [
+    "2026/10/29",
+    "2026/11/26"
+   ],
+   "consumption_kl": 14.0
+  },
+  "refuse": {
+   "excl_vat": 876.0,
+   "vat": 131.4,
+   "incl_vat": 1007.4
+  },
+  "sundry": {
+   "excl_vat": 2029.68,
+   "vat": 304.46,
+   "incl_vat": 2334.14
+  }
+ },
+ {
+  "file": "COJ MINI - CITY DEEP.pdf",
+  "account": "559304078",
+  "statement_date": "2026/12/03",
+  "statement_for": "November 2026",
+  "invoice_number": "600002830842",
+  "due_date": "2026/12/18",
+  "address": "160/RE CITY DEEP EXT.7 TS",
+  "market_value": 57630000.0,
+  "grand_total_incl_vat": 770177.9,
+  "property_rates": {
+   "excl_vat": 118722.6,
+   "vat": 0.0,
+   "incl_vat": 118722.6
+  },
+  "electricity": {
+   "consumption_kwh": 82085.7,
+   "consumption_kvarh": 48132.5,
+   "tariff_type": "TOU",
+   "lines": {
+    "off_peak": 73982.81,
+    "off_peak_qty": 39701.0,
+    "peak": 44653.99,
+    "peak_qty": 13867.7,
+    "standard": 69130.91,
+    "standard_qty": 28517.0,
+    "surcharge_tou": 0.0,
+    "reactive": 10871.89,
+    "reactive_qty": 23506.79,
+    "network_surcharge": 4925.14,
+    "demand": 135368.54,
+    "demand_qty": 314.0,
+    "service": 12708.47
+   },
+   "excl_vat": 351641.75,
+   "vat": 52746.26,
+   "incl_vat": 404388.01,
+   "reading_period": [
+    "2026/11/02",
+    "2026/12/01"
+   ]
+  },
+  "water": {
+   "water_excl_vat": 115403.37,
+   "sanitation_excl_vat": 87344.74,
+   "vat": 30412.22,
+   "reading_period": [
+    "2026/10/29",
+    "2026/11/26"
+   ],
+   "consumption_kl": 1489.0
+  },
+  "refuse": {
+   "excl_vat": 1112.0,
+   "vat": 166.8,
+   "incl_vat": 1278.8
+  },
+  "sundry": {
+   "excl_vat": 10981.01,
+   "vat": 1647.15,
+   "incl_vat": 12628.16
+  }
+ },
+ {
+  "file": "COJ 4060 ind.pdf",
+  "account": "559304060",
+  "statement_date": "2026/12/04",
+  "statement_for": "November 2026",
+  "invoice_number": "600002831948",
+  "due_date": "2026/12/21",
+  "address": "40 FORTUNE STREET",
+  "market_value": 84000000.0,
+  "grand_total_incl_vat": 803652.76,
+  "property_rates": {
+   "excl_vat": 173047.0,
+   "vat": 0.0,
+   "incl_vat": 173047.0
+  },
+  "electricity": {
+   "consumption_kwh": 30408.0,
+   "consumption_kvarh": 1047.545,
+   "tariff_type": "TOU",
+   "lines": {
+    "off_peak": 24305.63,
+    "off_peak_qty": 13043.0,
+    "peak": 6874.7,
+    "peak_qty": 2135.0,
+    "standard": 36920.57,
+    "standard_qty": 15230.0,
+    "surcharge_tou": 0.0,
+    "reactive": 0.0,
+    "reactive_qty": 1047.545,
+    "network_surcharge": 1824.48,
+    "demand": 244801.3,
+    "demand_qty": 530.7,
+    "service": 4629.64
+   },
+   "excl_vat": 319356.32,
+   "vat": 47903.45,
+   "incl_vat": 367259.77,
+   "reading_period": [
+    "2026/11/02",
+    "2026/12/01"
+   ],
+   "note": "Reactive kVArh register is ESTIMATED (rate 0.0000 - no charge). Refuse includes Pikitup Bin Rentals (R7,584.90) taxed at 14% VAT; City cleaning levy at 15%."
+  },
+  "water": {
+   "water_excl_vat": 119051.25,
+   "sanitation_excl_vat": 90395.06,
+   "vat": 31416.94,
+   "reading_period": [
+    "2026/10/29",
+    "2026/11/26"
+   ],
+   "consumption_kl": 1541.0
+  },
+  "refuse": {
+   "excl_vat": 8696.9,
+   "vat": 1304.52,
+   "incl_vat": 10001.42
+  },
+  "sundry": {
+   "excl_vat": 10853.31,
+   "vat": 1628.01,
+   "incl_vat": 12481.32
+  }
  }
 ]
