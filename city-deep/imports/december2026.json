@@ -1442,8 +1442,8 @@
    "reading_type": "Automatic",
    "billing_mult": 1,
    "start_kwh": 13502.89,
-   "end_kwh": 156441.4,
-   "usage_kwh": 142938.51,
+   "end_kwh": 15641.4,
+   "usage_kwh": 2138.51,
    "start_kvarh": null,
    "end_kvarh": null,
    "usage_kvarh": null,
@@ -3192,8 +3192,8 @@
      "row": 16,
      "serial": "35775957E",
      "start": 13502.89,
-     "end": 156441.4,
-     "consumption_kwh": 142938.51,
+     "end": 15641.4,
+     "consumption_kwh": 2138.51,
      "kva": 0,
      "kvarh": null,
      "tenant_meter_label": "DB-B1 Unit 2C Export",
@@ -3201,7 +3201,7 @@
      "common_area_pct": null,
      "service_flag": 0,
      "sign": -1,
-     "billable_consumption": 142938.51,
+     "billable_consumption": 2138.51,
      "billable_kvarh": null,
      "billable_kva": 0,
      "tariff_code": 1,
@@ -6718,6 +6718,7 @@
   "Citrashine CLD56091310 end 5398.0 (as billed)",
   "Citrashine water 104772 end 11592 (as billed)",
   "Citrashine: Mini Park common-area row (20000001, 12.31% = R230.82) dropped - issued bill had none",
-  "Shop 2 = Skillcraft Agencies (took over 3 Nov 2026); Growers Connect has no bill this period"
+  "Shop 2 = Skillcraft Agencies (took over 3 Nov 2026); Growers Connect has no bill this period",
+  "Agrana 2C export meter 35775957E end reading corrected 156441.4 -> 15641.4 (client-confirmed typo, extra digit)"
  ]
 }
