@@ -172,6 +172,8 @@ const TENANT_DISPLAY_OVERRIDES = {
   'Unit 10 Berzack Brothers (PYY) Ltd': { name: 'Berzack Brothers (Pty) Ltd', unit: 'Unit 10' },
   'Unit 11 Surplus Grain Traders CC': { name: 'Surplus Grain Traders CC', unit: 'Unit 11' },
   'Shop 2 Growers Connect - Mini Park': { name: 'Growers Connect (Pty) Ltd', unit: 'Shop 2' },
+  // Skillcraft Agencies took over Shop 2 from Growers Connect on 3 Nov 2026 - see TENANT_HANDOVERS.
+  '__HANDOVER_SKILLCRAFT_SHOP2__': { name: 'Skillcraft Agencies (Pty) Ltd', unit: 'Shop 2' },
 };
 function applyTenantDisplayOverrides() {
   for (const [oldName, { name, unit }] of Object.entries(TENANT_DISPLAY_OVERRIDES)) {
@@ -241,6 +243,9 @@ const TENANT_HANDOVERS = [
   { rawName: 'Unit 5 AGRANA', fromLabel: '2026-08', newRawName: '__HANDOVER_TWINPOUCH_UNIT5__' },
   { rawName: 'Unit 5 Twinpouch', fromLabel: '2026-09', newRawName: '__HANDOVER_TWINPOUCH_UNIT5__' },
   { rawName: 'Shop 3 Unit 9 Uber Nutrition (PTY) LTD', fromLabel: '2026-09', newRawName: '__HANDOVER_UBER_UNIT9__' },
+  // Shop 2 (Mini Park): Growers Connect -> Skillcraft Agencies, took over 3 Nov 2026 (client-confirmed 2026-12-15).
+  // The Dec workbook already headers the block Skillcraft; Growers has no bill for the 2026-12 period.
+  { rawName: 'Shop 2 Skillcraft Agencies - Mini Park', fromLabel: '2026-12', newRawName: '__HANDOVER_SKILLCRAFT_SHOP2__' },
 ];
 function resolveTenantWorkbookName(rawName, periodLabel) {
   const handover = TENANT_HANDOVERS.find((h) => h.rawName === rawName && periodLabel >= h.fromLabel);
@@ -433,11 +438,14 @@ function generateBill(tenant, billingPeriod, elecMeterRows, waterMeterRows, tari
     const kvarhAlloc = allocationFromRow(row.kvarh, row.billable_kvarh, row.common_area_pct);
     const kvaAlloc = allocationFromRow(row.kva, row.billable_kva, row.common_area_pct);
 
-    const energyOnly = detectEnergyOnly(row);
-    const capacityChargeOverride = detectCapacityChargeOverride(row, tariffParams.tariff2);
-    const networkLevyOverride = detectNetworkLevyOverride(row, tariffParams.tariff2);
+    // Replacement meters fitted mid-period (Mini Park, Nov 2026, serials 'CLD...'): energy + surcharges only,
+    // fixed/demand/kVArh/levy stay on the old meter's line - see calc.js's newMeter note.
+    const isNewMeter = /^CLD\d/.test(String(row.serial));
+    const energyOnly = isNewMeter ? false : detectEnergyOnly(row);
+    const capacityChargeOverride = isNewMeter ? null : detectCapacityChargeOverride(row, tariffParams.tariff2);
+    const networkLevyOverride = isNewMeter ? null : detectNetworkLevyOverride(row, tariffParams.tariff2);
     const assignment = upsertAssignment({
-      meterId: meter.id, tenantId: tenant.id, tariffCode: row.tariff_code, serviceFlag: row.service_flag,
+      meterId: meter.id, tenantId: tenant.id, tariffCode: row.tariff_code, serviceFlag: isNewMeter ? 0 : row.service_flag,
       sign: row.sign, allocationPct, kvarhAllocationPct: kvarhAlloc, kvaAllocationPct: kvaAlloc, capacityChargeOverride,
       networkLevyOverride, carriesLevy: !!row.network_levy, isCommonArea: row.common_area_pct != null,
       energyOnly, periodStart: billingPeriod.start_date,
@@ -446,10 +454,10 @@ function generateBill(tenant, billingPeriod, elecMeterRows, waterMeterRows, tari
     const result = calc.calcElectricityMeterLine({
       rawConsumptionKwh: row.consumption_kwh, rawKvarh: row.kvarh, rawKva: row.kva,
       allocationPct, kvarhAllocationPct: kvarhAlloc, kvaAllocationPct: kvaAlloc,
-      tariffCode: row.tariff_code, serviceChargeFlag: !!row.service_flag, sign: row.sign,
-      carriesNetworkLevy: !!row.network_levy, isCommonArea: row.common_area_pct != null, energyOnly, capacityChargeOverride,
+      tariffCode: row.tariff_code, serviceChargeFlag: isNewMeter ? false : !!row.service_flag, sign: row.sign,
+      carriesNetworkLevy: isNewMeter ? false : !!row.network_levy, isCommonArea: row.common_area_pct != null, energyOnly, capacityChargeOverride,
       networkLevyOverride,
-      tariff1: tariffParams.tariff1, tariff2: tariffParams.tariff2, yChargeEnabled: precinctYEnabled,
+      tariff1: tariffParams.tariff1, tariff2: tariffParams.tariff2, yChargeEnabled: precinctYEnabled, newMeter: isNewMeter,
     });
     for (const li of result.lineItems) lineItems.push({ ...li, meter_id: meter.id, utility_type: 'electricity' });
     elecKwhTotal += (row.consumption_kwh || 0) * row.sign * allocationPct;
@@ -596,6 +604,17 @@ function seedMonth(monthData) {
         run('UPDATE bills SET override_start_date=?, override_end_date=? WHERE id=?', ['2026-08-01', '2026-08-25', bill.id]);
       }
     }
+    // Dec 2026 (label '2026-12', shared period 30 Oct - 10 Dec): two tenants' own reading periods differ.
+    //  - Skillcraft (Shop 2) took over on 3 Nov 2026, so its reading period is 3 Nov - 10 Dec.
+    //  - Citrashine (Unit 8) was already billed separately for 30 Oct - 1 Dec 2026 (mid-period meter change on
+    //    18 Nov); that issued bill is kept as-is rather than re-priced from the workbook.
+    if (billingPeriod.label === '2026-12') {
+      if (tenant.name === '__HANDOVER_SKILLCRAFT_SHOP2__' || (tenant.name === 'Skillcraft Agencies (Pty) Ltd' && tenant.unit === 'Shop 2')) {
+        run('UPDATE bills SET override_start_date=?, override_end_date=? WHERE id=?', ['2026-11-03', '2026-12-10', bill.id]);
+      } else if (tenant.name === 'Shop 4 Unit 8 Citrashine' || tenant.name === 'Citrashine (Pty) Ltd') {
+        run('UPDATE bills SET override_start_date=?, override_end_date=? WHERE id=?', ['2026-10-30', '2026-12-01', bill.id]);
+      }
+    }
     // Excel reference totals for reconciliation
     if (elecBlock && elecBlock.totals) {
       run(`INSERT OR REPLACE INTO excel_reference (tenant_id, billing_period_id, utility_type, consumption, charge_total_excl_vat)
@@ -623,7 +642,7 @@ function seedMonth(monthData) {
   console.log(`Seeded ${count} tenants for period ${monthData.label} (${billingPeriod.start_date} - ${billingPeriod.end_date})`);
 }
 
-// All 16 imported months, July 2025 - October 2026. Order here doesn't matter for correctness -
+// All 17 imported months, July 2025 - December 2026. Order here doesn't matter for correctness -
 // seedMonth() is re-sorted by each workbook's own period.start date below - because the file
 // named "July 2025" turns out to carry an internal period of 30 May - 25 June 2025 (about a month
 // behind its filename), which leaves a real, unexplained gap between it and the August 2025
@@ -633,7 +652,7 @@ const MONTH_FILES = [
   'july2025.json', 'august2025.json', 'september2025.json', 'october2025.json',
   'november2025.json', 'december2025.json', 'january2026.json', 'february2026.json',
   'march.json', 'april.json', 'may2026.json', 'june2026.json', 'july2026.json',
-  'august2026.json', 'september2026.json', 'october2026.json',
+  'august2026.json', 'september2026.json', 'october2026.json', 'december2026.json',
 ];
 
 // `dbFile` picks which property database this seeds (see properties.js) - defaults to City

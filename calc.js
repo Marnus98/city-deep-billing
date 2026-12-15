@@ -17,7 +17,7 @@ function calcElectricityMeterLine({
   allocationPct, kvarhAllocationPct, kvaAllocationPct,
   tariffCode, serviceChargeFlag, sign,
   carriesNetworkLevy, isCommonArea, energyOnly, capacityChargeOverride, networkLevyOverride,
-  tariff1, tariff2, yChargeEnabled
+  tariff1, tariff2, yChargeEnabled, newMeter
 }) {
   // 'energyOnly' reproduces a handful of manually-adjusted rows in the source workbook (e.g. the
   // combined SA Wireless credit line on the Teraoka 6C bill) where the service/capacity/demand/
@@ -71,6 +71,12 @@ function calcElectricityMeterLine({
   }
   businessSurcharge = (serviceCharge + capacityCharge + energyCharge + demandKva) * tariff2.businessSurchargePct * L * K;
   if (energyOnly) { networkSurcharge = 0; businessSurcharge = 0; }
+  // 'newMeter' (Dec 2026): a replacement electricity meter fitted mid-period (serials 'CLD...' on the Mini Park
+  // units) is billed on ENERGY ONLY plus the electrical + business surcharges - the service/capacity/
+  // demand/kVArh/levy charges stay on the old meter's line so they are charged once per tenant. The normal
+  // business-surcharge formula above multiplies by the service flag (0 here), so it is applied to the
+  // energy charge explicitly. Same treatment as Citrashine's already-issued Nov 2026 slip.
+  if (newMeter && !energyOnly) { businessSurcharge = energyCharge * tariff2.businessSurchargePct * L; }
   // The common-area allocation row on every tenant block never carries the electrical surcharge
   // in the source workbook (Z is hand-set to 0 there, confirmed on both Industrial Park and Mini
   // Park common-area rows) even though the formula is present and live on every other row.

@@ -23,7 +23,10 @@
 const EXTRA_INDUSTRIAL_TENANTS = ['ATC SA Wireless Infrastructure (Pty) Ltd'];
 // Renamed 2026-08-24 (was 'Shop 2 Growers Connect - Mini Park') - keep in sync with
 // city-deep/seed.js's TENANT_DISPLAY_OVERRIDES, since this array matches by exact tenant.name.
-const RITTLE_TENANTS = ['Growers Connect (Pty) Ltd'];
+// Skillcraft Agencies took over Shop 2 from 3 Dec 2026 - it keeps the Rittle account. 'Skillcraft Agencies (Pty) Ltd'
+// also owns Industrial Park Units 5A/5B, so these names only count when the tenant row is on the Mini Park site
+// (see tenantsForSection below).
+const RITTLE_TENANTS = ['Growers Connect (Pty) Ltd', 'Skillcraft Agencies (Pty) Ltd'];
 
 // `siteNameForMunicipal` must match municipal_compare.js's SITE_MAP values exactly so
 // tenant_recovery.js's municipalSideFor() resolves the right account(s) automatically.
@@ -57,7 +60,7 @@ function tenantsForSection(db, key) {
     return pick(rows.filter((r) => r.site_name === 'Industrial Park' || (EXTRA_INDUSTRIAL_TENANTS.includes(r.name) && r.site_name === 'Mini Park')));
   }
   if (key === 'rittle') {
-    return pick(rows.filter((r) => RITTLE_TENANTS.includes(r.name)));
+    return pick(rows.filter((r) => RITTLE_TENANTS.includes(r.name) && r.site_name === 'Mini Park'));
   }
   if (key === 'mini') {
     return pick(rows.filter((r) => r.site_name === 'Mini Park'

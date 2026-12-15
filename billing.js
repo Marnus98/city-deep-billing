@@ -94,7 +94,7 @@ function generateBillsForPeriod(db, periodId) {
           tariffCode: a.tariff_code, serviceChargeFlag: !!a.service_charge_flag, sign: a.sign,
           carriesNetworkLevy: !!a.carries_network_levy, isCommonArea: !!a.is_common_area, energyOnly: !!a.energy_only,
           capacityChargeOverride: a.capacity_charge_override, networkLevyOverride: a.network_levy_override,
-          tariff1, tariff2, yChargeEnabled,
+          tariff1, tariff2, yChargeEnabled, newMeter: /^CLD\d/.test(a.serial || ''),
         });
         for (const li of result.lineItems) lineItems.push({ ...li, meter_id: a.meter_id, utility_type: 'electricity' });
         elecKwhTotal += rawConsumptionKwh * a.sign * a.allocation_pct;

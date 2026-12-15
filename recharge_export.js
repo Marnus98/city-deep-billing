@@ -223,7 +223,7 @@ function flatSite(slug) {
   };
 }
 function tenantRow(slug, names, utilityCode, opts) {
-  return { kind: 'tenant', slug, names, utilityCode, excludeUnits: opts && opts.excludeUnits };
+  return { kind: 'tenant', slug, names, utilityCode, excludeUnits: opts && opts.excludeUnits, extraNamesFrom: opts && opts.extraNamesFrom };
 }
 
 const ROWS = [
@@ -294,6 +294,8 @@ const ROWS = [
   { file: 'LISA', building: 2, tenantCode: 223347, tenantCode2: 223347, utility: 'WT00', src: tenantRow('city-deep', ['Lesco Manufacturing (Pty) Ltd'], 'WT00') },
   { file: 'LISA', building: 2, tenantCode: 223347, tenantCode2: 223347, utility: 'EL01', src: { kind: 'solar_credit', solarKey: 'lesco' } },
 
+  // Skillcraft's Shop 2 (Mini Park, took over from Growers Connect on 3 Nov 2026) is summed in here by name,
+  // together with Units 5A/5B.
   { file: 'LISA', building: 2, tenantCode: 223352, tenantCode2: 223352, utility: 'EL00', src: tenantRow('city-deep', ['Skillcraft Agencies (Pty) Ltd'], 'EL00') },
   { file: 'LISA', building: 2, tenantCode: 223352, tenantCode2: 223352, utility: 'WT00', src: tenantRow('city-deep', ['Skillcraft Agencies (Pty) Ltd'], 'WT00') },
 
@@ -317,8 +319,7 @@ const ROWS = [
 
   { file: 'LISA', building: 2, tenantCode: 223367, tenantCode2: 223367, utility: 'EL00', src: tenantRow('city-deep', ['ATC SA Wireless Infrastructure (Pty) Ltd'], 'EL00') },
 
-  { file: 'LISA', building: 1, tenantCode: 223330, tenantCode2: 223330, utility: 'EL00', src: tenantRow('city-deep', ['Growers Connect (Pty) Ltd'], 'EL00') },
-  { file: 'LISA', building: 1, tenantCode: 223330, tenantCode2: 223330, utility: 'WT00', src: tenantRow('city-deep', ['Growers Connect (Pty) Ltd'], 'WT00') },
+  // Growers Connect (223330) removed from the City Deep list entirely (client request 2026-12-15) - Shop 2 is now Skillcraft's.
 
   { file: 'LISA', building: 3, tenantCode: 223336, tenantCode2: 223336, utility: 'EL00', src: tenantRow('city-deep', ['Network Dynamics (Pty) Ltd'], 'EL00') },
   { file: 'LISA', building: 3, tenantCode: 223336, tenantCode2: 223336, utility: 'WT00', src: tenantRow('city-deep', ['Network Dynamics (Pty) Ltd'], 'WT00') },
@@ -449,8 +450,9 @@ function resolveRow(propertyDbs, label, row) {
     const db = propertyDbs.get(src.slug);
     const period = db && billingPeriod(db, label);
     if (!period) return { amount: 0, startDate: null, endDate: null, flag: `No billing period "${label}" yet on ${src.slug}.` };
-    const amount = tenantModelAmount(db, src.slug, src.names, period.id, src.utilityCode, src.excludeUnits);
-    const tenantIds = resolveTenantIds(db, src.names, src.excludeUnits);
+    const names = (src.extraNamesFrom && label >= src.extraNamesFrom.label) ? [...src.names, ...src.extraNamesFrom.names] : src.names;
+    const amount = tenantModelAmount(db, src.slug, names, period.id, src.utilityCode, src.excludeUnits);
+    const tenantIds = resolveTenantIds(db, names, src.excludeUnits);
     const dates = tenantDatesForRow(db, tenantIds, period);
     return { amount, startDate: dates.startDate, endDate: dates.endDate, flag: null };
   }
@@ -483,7 +485,7 @@ function resolveRow(propertyDbs, label, row) {
 
 // Builds every row for one file ('BEV'|'LISA') for the given period label, in template order.
 function buildRows(propertyDbs, label, file) {
-  return ROWS.filter((r) => r.file === file).map((row) => {
+  return ROWS.filter((r) => r.file === file && !(r.activeBefore && label >= r.activeBefore)).map((row) => {
     const resolved = resolveRow(propertyDbs, label, row);
     return { ...row, ...resolved };
   });
